@@ -147,7 +147,7 @@ See `.env.example`. All secrets are environment variables; none are committed.
 
 ## Tests
 
-`swift test` runs 56 integration tests against real databases with
+`swift test` runs 57 integration tests against real databases with
 fake email, Apple, page-fetch, extraction and image-storage adapters.
 
 Real bug reports are kept as fixtures in `Tests/AppTests/Fixtures`. The
@@ -183,6 +183,7 @@ configured on the server.
 
 ## Routes
 
+- `/` → `302 /admin` (which redirects unauthenticated users to `/admin/login`)
 - `/health`, `/health/ready`
 - `/auth/*`, `/me`, `/devices`
 - `/recipes`, `/recipes/import`, `/recipes/:id/*`

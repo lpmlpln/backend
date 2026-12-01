@@ -28,6 +28,7 @@ async function loginAsAdmin(page: Page, request: APIRequestContext) {
 
 test('unauthenticated admin pages redirect to login', async ({ page }) => {
   for (const path of [
+    '/',
     '/admin',
     '/admin/users',
     '/admin/recipes',

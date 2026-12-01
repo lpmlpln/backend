@@ -9,6 +9,10 @@ func deploymentRevision() -> String {
 }
 
 func registerRoutes(_ app: Application) async throws {
+    app.get { _ in
+        Response(status: .found, headers: ["Location": "/admin"], body: .empty)
+    }
+
     app.get("health") { _ -> [String: String] in
         ["status": "ok", "revision": deploymentRevision()]
     }

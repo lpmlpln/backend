@@ -39,6 +39,12 @@ READY="$(curl -sS --fail --max-time 20 "$BASE_URL/health/ready")" || fail "GET /
 [[ "$(json_field status <<<"$READY")" == "ready" ]] || fail "/health/ready is not ready: $READY"
 ok "/health/ready"
 
+ROOT_STATUS="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$BASE_URL/")"
+ROOT_LOCATION="$(curl -sSI --max-time 20 "$BASE_URL/" | tr -d '\r' | awk 'tolower($1)=="location:" {print $2}')"
+[[ "$ROOT_STATUS" == "302" ]] || fail "GET / returned $ROOT_STATUS, expected 302"
+[[ "$ROOT_LOCATION" == */admin ]] || fail "GET / redirected to '$ROOT_LOCATION', expected /admin"
+ok "/ redirects to /admin"
+
 ADMIN_STATUS="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$BASE_URL/admin")"
 ADMIN_LOCATION="$(curl -sSI --max-time 20 "$BASE_URL/admin" | tr -d '\r' | awk 'tolower($1)=="location:" {print $2}')"
 [[ "$ADMIN_STATUS" == "302" ]] || fail "GET /admin returned $ADMIN_STATUS, expected 302"

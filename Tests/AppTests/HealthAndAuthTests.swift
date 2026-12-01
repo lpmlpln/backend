@@ -16,6 +16,15 @@ struct HealthAndAuthTests {
     
         })}
 
+    @Test("Root redirects to the admin panel")
+    func rootRedirect() async throws {
+        try await testGate.run(TestBody {
+        let app = try await makeTestApp()
+        let response: XCTHTTPResponse = try await apiResponse(app, .GET, "/", expected: .found)
+        #expect(response.headers[.location].first == "/admin")
+        try await app.asyncShutdown()
+        })}
+
     @Test("Health endpoints report the deployed revision")
     func healthRevision() async throws {
         try await testGate.run(TestBody {
